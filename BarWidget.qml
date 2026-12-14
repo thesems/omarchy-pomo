@@ -168,23 +168,25 @@ BarWidget {
                 Item { Layout.fillWidth: true }
                 PlainText { text: strings.t("focusOnly"); font.pixelSize: Style.font.caption; opacity: 0.55 }
             }
-            RowLayout {
+            GridLayout {
                 Layout.fillWidth: true
-                spacing: Style.space(2)
+                columns: 3
+                columnSpacing: Style.space(2)
+                rowSpacing: Style.space(2)
                 Repeater {
-                    model: ["off", "rain", "brown", "ambient"]
+                    model: ["off", "rain", "cafe", "brown", "ambient"]
                     Button {
                         required property string modelData
                         Layout.fillWidth: true
                         text: strings.t(modelData)
                         fontSize: Style.font.caption
                         horizontalPadding: Style.space(5)
-                        selected: modelData === "rain" ? Model.isRain(root.timerState.music) : root.timerState.music === modelData
+                        selected: modelData === "rain" ? Model.isRain(root.timerState.music) : modelData === "cafe" ? Model.isCafe(root.timerState.music) : root.timerState.music === modelData
                         foreground: root.ink
                         accent: root.accent
                         focusable: true
                         enabled: !!root.service
-                        onClicked: root.service.selectMusic(modelData === "rain" ? (Model.isRain(root.timerState.music) ? root.timerState.music : "rain-light") : modelData)
+                        onClicked: root.service.selectMusic(modelData === "rain" ? (Model.isRain(root.timerState.music) ? root.timerState.music : "rain-light") : modelData === "cafe" ? (Model.isCafe(root.timerState.music) ? root.timerState.music : "cafe-jazz") : modelData)
                     }
                 }
             }
@@ -210,9 +212,30 @@ BarWidget {
                     }
                 }
             }
+            RowLayout {
+                Layout.fillWidth: true
+                visible: Model.isCafe(root.timerState.music)
+                spacing: Style.space(4)
+                Repeater {
+                    model: ["cafe-jazz", "cafe-bossa"]
+                    Button {
+                        required property string modelData
+                        Layout.fillWidth: true
+                        text: strings.t(modelData)
+                        selected: root.timerState.music === modelData
+                        foreground: root.ink
+                        accent: root.accent
+                        fontSize: Style.font.caption
+                        bordered: true
+                        focusable: true
+                        enabled: !!root.service
+                        onClicked: root.service.selectMusic(modelData)
+                    }
+                }
+            }
             PlainText {
                 Layout.fillWidth: true
-                visible: Model.isRain(root.timerState.music)
+                visible: Model.isRain(root.timerState.music) || Model.isCafe(root.timerState.music)
                 text: strings.t(root.timerState.music + ".description")
                 font.pixelSize: Style.font.caption
                 opacity: 0.6

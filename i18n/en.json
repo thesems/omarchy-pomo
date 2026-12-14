@@ -31,5 +31,13 @@
   "windowRain": "Window",
   "rain-light.description": "Light rainfall · Mijesty",
   "rain-calm.description": "Calm rainfall · 10-minute recording · Zuvji",
-  "rain.description": "Window rain with coastal wind · cori"
+  "rain.description": "Window rain with coastal wind · cori",
+  "cafe": "Café",
+  "cafe-jazz": "Jazz",
+  "cafe-bossa": "Bossa nova",
+  "cafe-jazz.description": "Café chatter + Jazz Brunch · Kevin MacLeod",
+  "cafe-bossa.description": "Café chatter + Bossa Antigua · Kevin MacLeod",
+  "breakTitle": "Take a break.",
+  "breakTip": "Stand up, stretch, and rest your eyes.",
+  "breakDismiss": "Click anywhere or press Esc to dismiss. Your break keeps running."
 }

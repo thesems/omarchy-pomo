@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Wayland
 import Quickshell.Io
 import qs.Commons
 import "Model.js" as Model
@@ -12,6 +13,10 @@ Item {
     property bool loaded: false
     property string error: ""
     property bool notificationsEnabled: true
+    property bool overlayEnabled: true
+    readonly property bool breakOverlayWanted: loaded && timerState.running && timerState.phase !== "focus" && !timerState.breakDismissed
+    readonly property bool overlayVisible: overlayEnabled && breakOverlayWanted
+    function dismissBreak() { update({breakDismissed: true}); save() }
     property bool changingAudio: false
     property string lastMusic: "off"
     property real audioElapsedMs: 0
@@ -41,7 +46,7 @@ Item {
     }
     function reset() {
         if (!loaded) return
-        update({running: false, started: false, endsAt: 0, remaining: Model.duration(timerState.phase)})
+        update({running: false, started: false, endsAt: 0, remaining: Model.duration(timerState.phase), breakDismissed: false})
         save()
     }
     function selectPhase(phase) {
@@ -134,6 +139,24 @@ Item {
         }
     }
     Component.onCompleted: Qt.callLater(function() { loader.running = true })
+    Variants {
+        model: Quickshell.screens
+        PanelWindow {
+            required property var modelData
+            screen: modelData
+            visible: root.overlayVisible
+            anchors { top: true; bottom: true; left: true; right: true }
+            exclusionMode: ExclusionMode.Ignore
+            WlrLayershell.namespace: "semir-pomo-break"
+            WlrLayershell.layer: WlrLayer.Overlay
+            WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+            BreakContent {
+                anchors.fill: parent
+                service: root
+                onDismissed: root.dismissBreak()
+            }
+        }
+    }
     IpcHandler {
         target: "pomo"
         function status(): string { return JSON.stringify({loaded: root.loaded, phase: root.timerState.phase, running: root.timerState.running, remaining: root.clock, today: root.totals, music: root.timerState.music, error: root.error}) }

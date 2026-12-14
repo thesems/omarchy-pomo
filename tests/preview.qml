@@ -25,12 +25,28 @@ ShellRoot {
         id: engine
         manifest: ({__sourceDir: Quickshell.env("POMO_PROJECT_DIR")})
         notificationsEnabled: false
+        overlayEnabled: false
     }
     FloatingWindow {
         implicitWidth: 450
         implicitHeight: 55
         color: Commons.Color.background
         Pomo.BarWidget { id: widget; anchors.centerIn: parent; height: 26; bar: fakeBar; previewService: engine }
+    }
+    QtObject {
+        id: breakSample
+        property var timerState: ({phase: "short", remaining: 243000})
+        property string clock: "04:03"
+    }
+    FloatingWindow {
+        implicitWidth: 960
+        implicitHeight: 600
+        color: Commons.Color.background
+        Pomo.BreakContent {
+            id: breakPreview
+            anchors.fill: parent
+            service: breakSample
+        }
     }
     Timer {
         interval: 500
@@ -50,18 +66,27 @@ ShellRoot {
                 engine.selectPhase("focus")
                 engine.update({started: true, running: true, endsAt: Date.now() - 10})
                 engine.tick()
-                if (engine.totals.count !== 1 || engine.timerState.phase !== "short") throw new Error("Completion failed")
+                if (engine.totals.count !== 1 || engine.timerState.phase !== "short" || !engine.timerState.running) throw new Error("Completion failed")
+                if (!engine.breakOverlayWanted) throw new Error("Break overlay was not requested")
+                engine.dismissBreak()
+                if (engine.breakOverlayWanted || !engine.timerState.running) throw new Error("Dismissal changed the timer")
+                engine.update({endsAt: Date.now() - 10})
+                engine.tick()
+                if (engine.timerState.phase !== "focus" || engine.timerState.running || engine.timerState.started) throw new Error("Next focus started automatically")
                 engine.reset()
                 engine.selectPhase("focus")
-                engine.update({sessions: [{at: Date.now()-60000, minutes: 25}, {at: Date.now()-120000, minutes: 25}, {at: Date.now()-180000, minutes: 25}], started: true, remaining: 1122000, music: 'rain-light'})
+                engine.update({sessions: [{at: Date.now()-60000, minutes: 25}, {at: Date.now()-120000, minutes: 25}, {at: Date.now()-180000, minutes: 25}], started: true, remaining: 1122000, music: 'cafe-jazz'})
                 widget.popupSurface.triggerMode = "hover"
                 widget.open()
             } else if (harness.step === 3) {
                 var card = widget.popupSurface.contentItem[0].parent.parent
                 card.grabToImage(function(result) {
                     result.saveToFile(Quickshell.env("POMO_PROJECT_DIR") + "/popup-preview.png")
-                    console.log("POMO_RUNTIME_OK")
-                    Qt.quit()
+                    breakPreview.grabToImage(function(image) {
+                        image.saveToFile(Quickshell.env("POMO_PROJECT_DIR") + "/break-preview.png")
+                        console.log("POMO_RUNTIME_OK")
+                        Qt.quit()
+                    })
                 })
             }
             harness.step++

@@ -5,9 +5,12 @@ var SOUNDTRACKS = {
     "rain-light": {file: "rain-light.ogg", seconds: 57.3},
     "rain-calm": {file: "rain-calm.ogg", seconds: 597.1},
     "brown": {file: "brown.wav", seconds: 30},
-    "ambient": {file: "ambient.ogg", seconds: 338.88}
+    "ambient": {file: "ambient.ogg", seconds: 338.88},
+    "cafe-jazz": {file: "cafe-jazz.ogg", seconds: 320.1},
+    "cafe-bossa": {file: "cafe-bossa.ogg", seconds: 280.3}
 }
 function validMusic(value) { return value === "off" || Object.prototype.hasOwnProperty.call(SOUNDTRACKS, value) }
+function isCafe(value) { return value === "cafe-jazz" || value === "cafe-bossa" }
 function isRain(value) { return value === "rain" || value === "rain-light" || value === "rain-calm" }
 
 function dayKey(time) {
@@ -21,7 +24,7 @@ function clock(ms) {
 function duration(phase) { return (phase === 'focus' ? 25 : phase === 'long' ? 15 : 5) * 60000 }
 function initial() {
     return {phase: 'focus', running: false, started: false, remaining: duration('focus'), endsAt: 0,
-            sessions: [], cycle: 0, music: 'off', volume: 35}
+            sessions: [], cycle: 0, music: 'off', volume: 35, breakDismissed: false}
 }
 function restore(raw, now) {
     var next = initial()
@@ -30,6 +33,7 @@ function restore(raw, now) {
         if (!saved || typeof saved !== 'object') return next
         if (['focus', 'short', 'long'].indexOf(saved.phase) >= 0) next.phase = saved.phase
         next.remaining = Number.isFinite(saved.remaining) ? Math.min(duration(next.phase), Math.max(0, saved.remaining)) : duration(next.phase)
+        next.breakDismissed = saved.breakDismissed === true
         next.started = saved.started === true
         next.running = next.started && saved.running === true && Number.isFinite(saved.endsAt) && saved.endsAt > 0 && saved.endsAt <= now + duration(next.phase)
         next.endsAt = next.running ? saved.endsAt : 0
@@ -55,11 +59,16 @@ function stats(sessions, day) {
 }
 function finish(current, at) {
     var next = JSON.parse(JSON.stringify(current))
-    if (next.phase === 'focus') {
+    var completedFocus = next.phase === 'focus'
+    if (completedFocus) {
         next.sessions.push({at: at, minutes: 25})
         next.cycle = (next.cycle + 1) % 4
         next.phase = next.cycle === 0 ? 'long' : 'short'
     } else next.phase = 'focus'
-    next.running = false; next.started = false; next.endsAt = 0; next.remaining = duration(next.phase)
+    next.breakDismissed = false
+    next.remaining = duration(next.phase)
+    next.running = completedFocus
+    next.started = completedFocus
+    next.endsAt = completedFocus ? at + next.remaining : 0
     return next
 }

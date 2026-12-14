@@ -12,7 +12,7 @@ source = Path(__file__).resolve().parent
 config = Path.home() / '.config/omarchy'
 target = config / 'plugins/semir.pomo'
 target.mkdir(parents=True, exist_ok=True)
-for name in ['BarWidget.qml', 'Service.qml', 'PlainText.qml', 'Model.js', 'manifest.json', 'state-read']:
+for name in ['BreakContent.qml', 'BarWidget.qml', 'Service.qml', 'PlainText.qml', 'Model.js', 'manifest.json', 'state-read']:
     shutil.copy2(source / name, target / name)
 for name in ['i18n', 'sounds']:
     shutil.copytree(source / name, target / name, dirs_exist_ok=True)

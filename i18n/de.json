@@ -31,5 +31,13 @@
   "windowRain": "Fenster",
   "rain-light.description": "Leichter Regen · Mijesty",
   "rain-calm.description": "Ruhiger Regen · 10-Minuten-Aufnahme · Zuvji",
-  "rain.description": "Fensterregen mit Küstenwind · cori"
+  "rain.description": "Fensterregen mit Küstenwind · cori",
+  "cafe": "Café",
+  "cafe-jazz": "Jazz",
+  "cafe-bossa": "Bossa nova",
+  "cafe-jazz.description": "Café-Gespräche + Jazz Brunch · Kevin MacLeod",
+  "cafe-bossa.description": "Café-Gespräche + Bossa Antigua · Kevin MacLeod",
+  "breakTitle": "Zeit für eine Pause.",
+  "breakTip": "Steh auf, strecke dich und entspanne deine Augen.",
+  "breakDismiss": "Zum Schließen klicken oder Esc drücken. Die Pause läuft weiter."
 }
