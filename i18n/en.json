@@ -1,0 +1,11 @@
+{
+  "focus": "Focus", "short": "Short break", "long": "Long break",
+  "start": "Start", "pause": "Pause", "resume": "Resume", "reset": "Reset timer",
+  "minutes": "%1 min", "today": "TODAY", "focused": "%1 min focused",
+  "sessions": {"one": "%1 session", "other": "%1 sessions"},
+  "tooltip": "Pomo · %1\nClick for controls · Right-click to start or pause",
+  "sound": "FOCUS SOUND", "focusOnly": "Plays while focusing", "off": "Off", "rain": "Rain", "brown": "Brown noise", "ambient": "Ambient", "volume": "Volume",
+  "focusDone": "Focus complete. Time for a break.", "breakDone": "Break complete. Ready to focus?",
+  "audioError": "Could not play audio. Check that mpv and the sound files are installed.",
+  "saveError": "Could not save your progress.", "loadError": "Could not load saved progress."
+}
