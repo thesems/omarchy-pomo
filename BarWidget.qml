@@ -33,7 +33,26 @@ BarWidget {
         id: face
         anchors.fill: parent
         bar: root.bar
-        text: root.vertical ? "◷" : "◷ " + (root.timerState.started ? Model.clock(root.timerState.remaining) + " · ● " + root.number(root.todayCount) : "● " + root.number(root.todayCount) + " · " + strings.t("minutes").arg(root.number(root.todayMinutes)))
+        text: Model.clock(root.timerState.remaining)
+        labelVisible: false
+        fixedWidth: timerFace.implicitWidth + scaledHorizontalMargin * 2
+        Row {
+            id: timerFace
+            anchors.centerIn: parent
+            spacing: Style.space(6)
+            PlainText {
+                text: "󰔛"
+                color: face.foreground
+                font.pixelSize: Math.round(Style.font.body * 1.5)
+                anchors.verticalCenter: parent.verticalCenter
+            }
+            PlainText {
+                text: face.text
+                color: face.foreground
+                font.pixelSize: Style.font.body
+                anchors.verticalCenter: parent.verticalCenter
+            }
+        }
         foreground: root.timerState.running && root.timerState.phase === "focus" ? root.accent : (root.bar ? root.bar.barForeground : Commons.Color.foreground)
         dimmed: root.timerState.started && !root.timerState.running
         useActiveColor: false

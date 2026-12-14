@@ -2,12 +2,12 @@
 
 ![Pomo popup](popup-preview.png)
 
-A small, local Pomodoro timer for the Omarchy topbar. Click to open its card; right-click to start, pause or resume. The bar always shows today's completed sessions, with focused minutes when idle and a countdown while a timer is active.
+A small, local Pomodoro timer for the Omarchy topbar. Click to open its card; right-click to start, pause or resume. The bar shows a large timer icon and remaining time. Today's completed sessions and focused minutes are in the popup.
 
 - 25-minute focus, 5-minute short break, 15-minute long break after every fourth completed focus session.
 - Breaks and the next focus session wait for you to start them.
 - Completed sessions and settings survive shell reloads. Resetting a timer keeps your completed sessions.
-- Focus audio: Rain (generated filtered noise), Brown noise, Ambient (a soft synthesized drone), or Off. Volume is adjustable. Audio stops during pauses and breaks. All sounds are generated locally; no network requests or accounts.
+- Focus audio: Rain (a real window-rain recording), Brown noise, Ambient (Chris Zabriskie’s full *Cylinder Eight* composition), or Off. Volume is adjustable. Audio stops during pauses and breaks and resumes at its previous position within the session. Playback uses local audio files; no streaming or accounts. See [soundtrack credits](sounds/CREDITS.md) for recording sources and licenses. Rain has a three-second crossfade at the loop boundary; music plays its full 5:39 duration. Both are normalized to -23 LUFS.
 - The first eight dots fill as you finish sessions; additional sessions appear as a number beside them. Eight is a visual scale, not a limit.
 - Atomic local storage under `$XDG_STATE_HOME/semir-pomo/state.json` (default `~/.local/state/semir-pomo/state.json`). Sessions use the local date of completion. Idle date updates at midnight. Retains up to 90 days of completion records.
 - Running timers use a wall-clock deadline, including suspend. A restored timer overdue by more than five minutes is abandoned to avoid counting an overnight session.

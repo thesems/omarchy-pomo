@@ -54,6 +54,7 @@ ShellRoot {
                 engine.reset()
                 engine.selectPhase("focus")
                 engine.update({sessions: [{at: Date.now()-60000, minutes: 25}, {at: Date.now()-120000, minutes: 25}, {at: Date.now()-180000, minutes: 25}], started: true, remaining: 1122000, music: 'rain'})
+                widget.popupSurface.triggerMode = "hover"
                 widget.open()
             } else if (harness.step === 3) {
                 var card = widget.popupSurface.contentItem[0].parent.parent

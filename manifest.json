@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "semir.pomo",
   "name": "Pomo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "semir",
   "description": "A quiet focus timer with today's progress and local focus sounds.",
   "kinds": ["service", "bar-widget"],

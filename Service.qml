@@ -13,6 +13,9 @@ Item {
     property string error: ""
     property bool notificationsEnabled: true
     property bool changingAudio: false
+    property string lastMusic: "off"
+    property real audioElapsedMs: 0
+    property real audioStartedAt: 0
     property string day: Model.dayKey(Date.now())
     readonly property string directory: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/semir-pomo"
     readonly property string source: manifest && manifest.__sourceDir ? String(manifest.__sourceDir).replace(/^file:\/\//, "").replace(/\/$/, "") : ""
@@ -64,6 +67,10 @@ Item {
         if (notificationsEnabled) Quickshell.execDetached(["omarchy-notification-send", "Pomo", strings.t(focused ? "focusDone" : "breakDone")])
     }
     function restartAudio() {
+        if (audioStartedAt > 0) audioElapsedMs += Date.now() - audioStartedAt
+        audioStartedAt = 0
+        if (lastMusic !== timerState.music) audioElapsedMs = 0
+        lastMusic = timerState.music
         changingAudio = true
         audio.running = false
         audioRestart.restart()
@@ -76,7 +83,11 @@ Item {
         onTriggered: {
             if (!root.playing) return
             if (!root.source) { root.error = strings.t("audioError"); return }
-            audio.command = ["mpv", "--no-video", "--no-terminal", "--loop-file=inf", "--audio-display=no", root.source + "/sounds/" + root.timerState.music + ".wav", "--volume=" + root.timerState.volume]
+            var file = root.timerState.music === "brown" ? "brown.wav" : root.timerState.music + ".ogg"
+            var length = root.timerState.music === "rain" ? 78.658776 : root.timerState.music === "ambient" ? 338.88 : 30
+            var offset = (root.audioElapsedMs / 1000) % length
+            audio.command = ["mpv", "--no-config", "--no-video", "--no-terminal", "--loop-file=inf", "--audio-display=no", "--script=" + root.source + "/sounds/resume.lua", "--script-opts=pomo-start=" + offset.toFixed(3), "--volume=" + root.timerState.volume, root.source + "/sounds/" + file]
+            root.audioStartedAt = Date.now()
             root.changingAudio = false
             root.error = ""
             audio.running = true
