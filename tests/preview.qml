@@ -23,7 +23,7 @@ ShellRoot {
     }
     Pomo.Service {
         id: engine
-        manifest: ({__sourceDir: "/home/semir/dev/omarchy-pomo"})
+        manifest: ({__sourceDir: Quickshell.env("POMO_PROJECT_DIR")})
         notificationsEnabled: false
     }
     FloatingWindow {
@@ -59,7 +59,7 @@ ShellRoot {
             } else if (harness.step === 3) {
                 var card = widget.popupSurface.contentItem[0].parent.parent
                 card.grabToImage(function(result) {
-                    result.saveToFile("/home/semir/dev/omarchy-pomo/popup-preview.png")
+                    result.saveToFile(Quickshell.env("POMO_PROJECT_DIR") + "/popup-preview.png")
                     console.log("POMO_RUNTIME_OK")
                     Qt.quit()
                 })

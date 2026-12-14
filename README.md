@@ -18,6 +18,8 @@ A small, local Pomodoro timer for the Omarchy topbar. Click to open its card; ri
 Requires the Omarchy Quickshell shell, Python 3 and mpv (already present on this machine).
 
 ```sh
+git clone https://github.com/thesems/omarchy-pomo.git
+cd omarchy-pomo
 python3 install.py
 ```
 
@@ -39,3 +41,7 @@ bash tests/check-preview.sh
 ```
 
 `tests/preview.qml` exercises the real service with isolated state and renders the actual popup. It needs a temporary Quickshell config root with the plugin copied to `Pomo/` and Omarchy's `Commons/` and `Ui/` modules linked beside `shell.qml`.
+
+## License
+
+Code is licensed under MIT. Third-party audio has separate licenses listed in [soundtrack credits](sounds/CREDITS.md).
