@@ -2,11 +2,23 @@
   "schemaVersion": 1,
   "id": "semir.pomo",
   "name": "Pomo",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "semir",
   "description": "A quiet focus timer with today's progress and local focus sounds.",
-  "kinds": ["service", "bar-widget"],
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
   "keepLoaded": true,
-  "entryPoints": {"service": "Service.qml", "barWidget": "BarWidget.qml"},
-  "barWidget": {"displayName": "Pomo", "description": "Focus timer and daily progress", "category": "Time", "allowMultiple": false, "defaultSection": "centerEnd"}
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Pomo",
+    "description": "Focus timer and daily progress",
+    "category": "Time",
+    "allowMultiple": false,
+    "defaultSection": "centerEnd"
+  }
 }

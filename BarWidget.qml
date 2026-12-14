@@ -179,14 +179,44 @@ BarWidget {
                         text: strings.t(modelData)
                         fontSize: Style.font.caption
                         horizontalPadding: Style.space(5)
+                        selected: modelData === "rain" ? Model.isRain(root.timerState.music) : root.timerState.music === modelData
+                        foreground: root.ink
+                        accent: root.accent
+                        focusable: true
+                        enabled: !!root.service
+                        onClicked: root.service.selectMusic(modelData === "rain" ? (Model.isRain(root.timerState.music) ? root.timerState.music : "rain-light") : modelData)
+                    }
+                }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                visible: Model.isRain(root.timerState.music)
+                spacing: Style.space(4)
+                Repeater {
+                    model: ["rain-light", "rain-calm", "rain"]
+                    Button {
+                        required property string modelData
+                        Layout.fillWidth: true
+                        text: strings.t(modelData === "rain" ? "windowRain" : modelData === "rain-light" ? "gentleRain" : "steadyRain")
                         selected: root.timerState.music === modelData
                         foreground: root.ink
                         accent: root.accent
+                        fontSize: Style.font.caption
+                        horizontalPadding: Style.space(6)
+                        bordered: true
                         focusable: true
                         enabled: !!root.service
                         onClicked: root.service.selectMusic(modelData)
                     }
                 }
+            }
+            PlainText {
+                Layout.fillWidth: true
+                visible: Model.isRain(root.timerState.music)
+                text: strings.t(root.timerState.music + ".description")
+                font.pixelSize: Style.font.caption
+                opacity: 0.6
+                wrapMode: Text.Wrap
             }
             RowLayout {
                 Layout.fillWidth: true

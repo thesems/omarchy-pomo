@@ -1,3 +1,35 @@
 {
-  "focus": "Fokus", "short": "Kort pause", "long": "Lang pause", "start": "Start", "pause": "Pause", "resume": "Fortsæt", "reset": "Nulstil timer", "minutes": "%1 min", "today": "I DAG", "focused": "%1 min fokustid", "sessions": {"one": "%1 session", "other": "%1 sessioner"}, "tooltip": "Pomo · %1\nKlik for betjening · Højreklik for start eller pause", "sound": "FOKUSLYD", "focusOnly": "Afspilles under fokus", "off": "Fra", "rain": "Regn", "brown": "Brun støj", "ambient": "Ambient", "volume": "Lydstyrke", "focusDone": "Fokus færdigt. Tid til en pause.", "breakDone": "Pausen er slut. Klar til fokus?", "audioError": "Lyden kunne ikke afspilles. Kontrollér mpv og lydfilerne.", "saveError": "Kunne ikke gemme dine fremskridt.", "loadError": "Kunne ikke indlæse gemte fremskridt."
+  "focus": "Fokus",
+  "short": "Kort pause",
+  "long": "Lang pause",
+  "start": "Start",
+  "pause": "Pause",
+  "resume": "Fortsæt",
+  "reset": "Nulstil timer",
+  "minutes": "%1 min",
+  "today": "I DAG",
+  "focused": "%1 min fokustid",
+  "sessions": {
+    "one": "%1 session",
+    "other": "%1 sessioner"
+  },
+  "tooltip": "Pomo · %1\nKlik for betjening · Højreklik for start eller pause",
+  "sound": "FOKUSLYD",
+  "focusOnly": "Afspilles under fokus",
+  "off": "Fra",
+  "rain": "Regn",
+  "brown": "Brun støj",
+  "ambient": "Ambient",
+  "volume": "Lydstyrke",
+  "focusDone": "Fokus færdigt. Tid til en pause.",
+  "breakDone": "Pausen er slut. Klar til fokus?",
+  "audioError": "Lyden kunne ikke afspilles. Kontrollér mpv og lydfilerne.",
+  "saveError": "Kunne ikke gemme dine fremskridt.",
+  "loadError": "Kunne ikke indlæse gemte fremskridt.",
+  "gentleRain": "Blid",
+  "steadyRain": "Jævn",
+  "windowRain": "Vindue",
+  "rain-light.description": "Let regn · Mijesty",
+  "rain-calm.description": "Rolig regn · 10 minutters optagelse · Zuvji",
+  "rain.description": "Regn på ruden med kystvind · cori"
 }

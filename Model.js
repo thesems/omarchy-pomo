@@ -1,5 +1,15 @@
 .pragma library
 
+var SOUNDTRACKS = {
+    "rain": {file: "rain.ogg", seconds: 78.658776},
+    "rain-light": {file: "rain-light.ogg", seconds: 57.3},
+    "rain-calm": {file: "rain-calm.ogg", seconds: 597.1},
+    "brown": {file: "brown.wav", seconds: 30},
+    "ambient": {file: "ambient.ogg", seconds: 338.88}
+}
+function validMusic(value) { return value === "off" || Object.prototype.hasOwnProperty.call(SOUNDTRACKS, value) }
+function isRain(value) { return value === "rain" || value === "rain-light" || value === "rain-calm" }
+
 function dayKey(time) {
     var date = new Date(time)
     return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0')
@@ -24,7 +34,7 @@ function restore(raw, now) {
         next.running = next.started && saved.running === true && Number.isFinite(saved.endsAt) && saved.endsAt > 0 && saved.endsAt <= now + duration(next.phase)
         next.endsAt = next.running ? saved.endsAt : 0
         next.cycle = Number.isInteger(saved.cycle) ? Math.max(0, Math.min(3, saved.cycle)) : 0
-        if (['off', 'rain', 'brown', 'ambient'].indexOf(saved.music) >= 0) next.music = saved.music
+        if (validMusic(saved.music)) next.music = saved.music
         if (Number.isFinite(saved.volume)) next.volume = Math.max(0, Math.min(100, Math.round(saved.volume)))
         if (Array.isArray(saved.sessions)) next.sessions = saved.sessions.filter(function(s) {
             return s && Number.isFinite(s.at) && s.at > now - 90 * 86400000 && s.at <= now && s.minutes === 25

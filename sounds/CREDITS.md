@@ -21,3 +21,21 @@ Adaptation: loudness normalization to -23 LUFS and re-encoding as Ogg Vorbis. Fu
 ## Brown noise
 
 Locally generated brown noise, filtered below 40 Hz and above 1200 Hz. This option is intentionally synthetic noise, separately labeled from rain and music.
+
+## Gentle rain
+
+**Sound of light rainfall** by **Mijesty**, recorded 27 April 2023.
+
+Source: https://commons.wikimedia.org/wiki/File:Sound_of_light_rainfall.ogg
+License: **Creative Commons Attribution-ShareAlike 4.0 International**, https://creativecommons.org/licenses/by-sa/4.0/
+
+Adaptation: three-second wraparound crossfade, normalization to -23 LUFS and Ogg Vorbis re-encoding. The adapted `rain-light.ogg` recording is also licensed under CC BY-SA 4.0. Approximately 57 seconds per loop.
+
+## Steady rain
+
+**Calm rain** by **Zuvji**, recorded 27 May 2021.
+
+Source: https://commons.wikimedia.org/wiki/File:Calm_rain.wav
+License: **Creative Commons Attribution-ShareAlike 4.0 International**, https://creativecommons.org/licenses/by-sa/4.0/
+
+Downloaded Wikimedia's Ogg Vorbis transcode of the original ten-minute recording. Adaptation: three-second wraparound crossfade, normalization to -23 LUFS and Ogg Vorbis re-encoding. The adapted `rain-calm.ogg` recording is also licensed under CC BY-SA 4.0. Approximately 9:57 per loop.

@@ -30,4 +30,11 @@ assert.equal(model.restore(JSON.stringify({...s, sessions: [{at: now, minutes: -
 for (const lang of ['da', 'de']) {
   assert.deepEqual(Object.keys(JSON.parse(fs.readFileSync(__dirname+'/../i18n/'+lang+'.json'))).sort(), Object.keys(JSON.parse(fs.readFileSync(__dirname+'/../i18n/en.json'))).sort());
 }
+for (const music of ['rain', 'rain-light', 'rain-calm', 'brown', 'ambient']) {
+  assert.equal(model.restore(JSON.stringify({...s, music}), now).music, music);
+  assert.ok(fs.existsSync(__dirname + '/../sounds/' + model.SOUNDTRACKS[music].file));
+}
+assert.equal(model.validMusic('__proto__'), false);
+assert.equal(model.isRain('rain-light'), true);
+assert.equal(model.isRain('ambient'), false);
 console.log('Timer transitions, long breaks, daily totals, restart recovery, validation and catalogs passed.');

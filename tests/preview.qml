@@ -53,7 +53,7 @@ ShellRoot {
                 if (engine.totals.count !== 1 || engine.timerState.phase !== "short") throw new Error("Completion failed")
                 engine.reset()
                 engine.selectPhase("focus")
-                engine.update({sessions: [{at: Date.now()-60000, minutes: 25}, {at: Date.now()-120000, minutes: 25}, {at: Date.now()-180000, minutes: 25}], started: true, remaining: 1122000, music: 'rain'})
+                engine.update({sessions: [{at: Date.now()-60000, minutes: 25}, {at: Date.now()-120000, minutes: 25}, {at: Date.now()-180000, minutes: 25}], started: true, remaining: 1122000, music: 'rain-light'})
                 widget.popupSurface.triggerMode = "hover"
                 widget.open()
             } else if (harness.step === 3) {

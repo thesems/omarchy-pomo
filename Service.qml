@@ -50,7 +50,7 @@ Item {
         save()
     }
     function selectMusic(music) {
-        if (!loaded || ['off', 'rain', 'brown', 'ambient'].indexOf(music) < 0) return
+        if (!loaded || !Model.validMusic(music)) return
         update({music: music}); save()
     }
     function setVolume(value) {
@@ -83,8 +83,9 @@ Item {
         onTriggered: {
             if (!root.playing) return
             if (!root.source) { root.error = strings.t("audioError"); return }
-            var file = root.timerState.music === "brown" ? "brown.wav" : root.timerState.music + ".ogg"
-            var length = root.timerState.music === "rain" ? 78.658776 : root.timerState.music === "ambient" ? 338.88 : 30
+            var soundtrack = Model.SOUNDTRACKS[root.timerState.music]
+            var file = soundtrack.file
+            var length = soundtrack.seconds
             var offset = (root.audioElapsedMs / 1000) % length
             audio.command = ["mpv", "--no-config", "--no-video", "--no-terminal", "--loop-file=inf", "--audio-display=no", "--script=" + root.source + "/sounds/resume.lua", "--script-opts=pomo-start=" + offset.toFixed(3), "--volume=" + root.timerState.volume, root.source + "/sounds/" + file]
             root.audioStartedAt = Date.now()
